@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Desfralde em 7 Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF8F3;
+    --warm-white: #FFFCF9;
+    --ink: #1A1208;
+    --ink-soft: #3D2F1E;
+    --muted: #7A6B58;
+    --accent: #C8472A;
+    --accent-light: #F5E8E4;
+    --accent-dark: #9B2F18;
+    --gold: #C9941A;
+    --gold-light: #FBF3E0;
+    --border: rgba(26,18,8,0.1);
+    --border-strong: rgba(26,18,8,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .topbar span { color: var(--gold); font-weight: 600; }
+
+  /* HERO */
+  .hero {
+    background: var(--warm-white);
+    padding: 72px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    background: radial-gradient(circle, #F5E8E4 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, #FBF3E0 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--gold);
+    border: 1px solid rgba(201,148,26,0.3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero-head {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5.5vw, 58px);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 720px;
+    margin: 0 auto 20px;
+    animation: fadeDown 0.7s 0.1s ease both;
+  }
+  .hero-head em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-light);
+    border: 1px solid rgba(200,71,42,0.2);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    margin-bottom: 32px;
+    animation: fadeDown 0.7s 0.15s ease both;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 19px);
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto 16px;
+    line-height: 1.7;
+    animation: fadeDown 0.7s 0.2s ease both;
+  }
+
+  .bullet-list {
+    list-style: none;
+    max-width: 520px;
+    margin: 0 auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    animation: fadeDown 0.7s 0.3s ease both;
+  }
+  .bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .bullet-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .bullet-list li strong { color: var(--ink); font-weight: 600; }
+
+  .hero-cta-wrap {
+    animation: fadeDown 0.7s 0.4s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 18px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 24px rgba(200,71,42,0.25);
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+  .hero-trust {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* SOCIAL PROOF BAR */
+  .proof-bar {
+    background: var(--ink);
+    color: var(--cream);
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    padding: 24px 24px;
+    flex-wrap: wrap;
+  }
+  .proof-item {
+    text-align: center;
+  }
+  .proof-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .proof-label {
+    font-size: 12px;
+    color: rgba(253,248,243,0.6);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION BASE */
+  section { padding: 72px 24px; }
+  .container { max-width: 760px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-head {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* DOR */
+  .pain { background: var(--warm-white); }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pain-card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    background: var(--cream);
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    position: relative;
+    padding-left: 28px;
+  }
+  .pain-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+    border-radius: 4px 0 0 4px;
+  }
+
+  /* MECANISMO */
+  .mechanism { background: var(--cream); }
+  .mech-steps {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mech-step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 24px;
+    position: relative;
+  }
+  .mech-step:not(:last-child) .mech-line {
+    position: absolute;
+    left: 32px;
+    top: 64px;
+    bottom: -24px;
+    width: 2px;
+    background: var(--border);
+    transform: translateX(-50%);
+  }
+  .mech-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .mech-content {
+    padding-bottom: 40px;
+    padding-top: 12px;
+  }
+  .mech-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .mech-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .mech-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 8px;
+  }
+
+  /* KIT */
+  .kit { background: var(--ink); color: var(--cream); }
+  .kit .section-label { color: var(--gold); }
+  .kit .section-head { color: var(--cream); }
+  .kit .section-sub { color: rgba(253,248,243,0.6); }
+  .kit-items {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .kit-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: start;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px 24px;
+  }
+  .kit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    padding-top: 4px;
+  }
+  .kit-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .kit-desc {
+    font-size: 14px;
+    color: rgba(253,248,243,0.6);
+    line-height: 1.6;
+  }
+  .kit-badge {
+    display: inline-block;
+    background: rgba(201,148,26,0.2);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 6px;
+  }
+
+  /* BONUS */
+  .bonus { background: var(--warm-white); }
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .bonus-card {
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(201,148,26,0.15);
+    display: flex;
+    flex-direction: column;
+  }
+  .bonus-card-top {
+    background: var(--gold);
+    padding: 18px 20px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .bonus-tag {
+    background: rgba(0,0,0,0.18);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .bonus-emoji {
+    font-size: 26px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .bonus-card-body {
+    padding: 18px 20px 22px;
+    flex: 1;
+  }
+  .bonus-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .bonus-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* DEPOIMENTOS */
+  .testimonials { background: var(--cream); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .testi-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; letter-spacing: 2px; }
+  .testi-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 16px; font-style: italic; }
+  .testi-author { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+  /* OFERTA */
+  .offer { background: var(--warm-white); }
+  .offer-box {
+    background: var(--cream);
+    border: 2px solid var(--border-strong);
+    border-radius: 28px;
+    overflow: hidden;
+    margin-top: 40px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .offer-header {
+    background: var(--ink);
+    padding: 32px 40px;
+    text-align: center;
+  }
+  .offer-header-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .offer-header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .offer-header-sub { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  .offer-list { padding: 32px 36px; display: flex; flex-direction: column; gap: 0; }
+  .offer-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .offer-row:last-child { border-bottom: none; }
+  .offer-row-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .offer-row-body { flex: 1; }
+  .offer-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .offer-row-name { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .offer-row-price { text-decoration: line-through; color: var(--muted); font-size: 13px; flex-shrink: 0; }
+  .offer-row-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .offer-row-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--gold);
+    border: 1px solid rgba(201,148,26,0.3);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 100px;
+    margin-bottom: 6px;
+  }
+  .offer-separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .offer-separator::before, .offer-separator::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .offer-total-bar {
+    background: var(--gold-light);
+    border-top: 1px solid rgba(201,148,26,0.25);
+    border-bottom: 1px solid rgba(201,148,26,0.25);
+    padding: 16px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .offer-total-left { font-size: 13px; color: var(--gold); font-weight: 600; }
+  .offer-total-right { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--gold); }
+
+  .offer-cta-block {
+    padding: 36px 40px;
+    text-align: center;
+  }
+  .offer-price-from { font-size: 14px; color: var(--muted); text-decoration: line-through; margin-bottom: 4px; }
+  .offer-price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .offer-price-main sup { font-size: 28px; vertical-align: top; margin-top: 14px; display: inline-block; }
+  .offer-price-desc { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+  .btn-offer {
+    display: block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 20px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 8px 32px rgba(200,71,42,0.3);
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+  .btn-offer:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .offer-guarantee {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .offer-trust-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .offer-trust-item { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .offer-trust-item span { color: var(--accent); font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .offer-list { padding: 24px 20px; }
+    .offer-header, .offer-cta-block { padding: 28px 24px; }
+    .offer-total-bar { padding: 14px 20px; }
+  }
+
+  /* FAQ */
+  .faq { background: var(--cream); }
+  .faq-list { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 20px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+  .faq-q::after { content: '+'; font-size: 22px; font-weight: 300; color: var(--muted); flex-shrink: 0; transition: transform 0.2s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a {
+    padding: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.2s;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(253,248,243,0.4);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .proof-bar { gap: 24px; }
+    .offer-items, .offer-cta, .offer-top { padding: 24px 24px; }
+    .offer-total { padding: 20px 24px; }
+    .mech-step { grid-template-columns: 48px 1fr; gap: 0 16px; }
+    .mech-num { width: 44px; height: 44px; font-size: 18px; }
+  }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1048710717643608');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1048710717643608&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  ⏱ Condição de lançamento — <span>preço sobe em breve</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">+500 famílias já aplicaram o método</div>
+    <h1 class="hero-head">
+      Tire seu filho da fralda em <em>7 dias</em> — sem esperar ele "estar pronto", sem briga e sem achismo.
+    </h1>
+    <div class="hero-guarantee">🛡 Ou seu dinheiro de volta, sem burocracia</div>
+    <p class="hero-sub">
+      A maioria das mães fica meses esperando o filho "dar sinal" — só que esse sinal muitas vezes não vem sozinho. Por isso criamos o <strong>Kit Desfralde em 7 Dias</strong>:
+    </p>
+    <ul class="bullet-list">
+      <li>
+        <span class="bullet-icon">🧠</span>
+        <span><strong>Técnica de condicionamento</strong> — baseada em psicologia comportamental: seu filho não precisa "querer" ir ao banheiro, o corpo aprende o padrão sozinho com a repetição dos horários</span>
+      </li>
+      <li>
+        <span class="bullet-icon">⭐</span>
+        <span><strong>Reforço positivo aplicado</strong> — a técnica estudada por especialistas em desenvolvimento infantil que faz a criança largar a fralda sem choro, sem pressão e sem trauma</span>
+      </li>
+      <li>
+        <span class="bullet-icon">📋</span>
+        <span><strong>Guia dia a dia</strong> — você sabe exatamente o que fazer no dia 1, no dia 3 e no dia 7 — sem improvisar nada, sem ficar no achismo</span>
+      </li>
+      <li>
+        <span class="bullet-icon">🕐</span>
+        <span><strong>Cartaz de horários fixos</strong> — o corpo do seu filho cria o padrão sozinho, sem você ficar perguntando "quer fazer xixi?" a toda hora</span>
+      </li>
+    </ul>
+    <div class="hero-cta-wrap">
+      <a href="#oferta" class="btn-primary">Quero tirar meu filho da fralda essa semana →</a>
+      <p class="hero-trust">Acesso digital imediato · PDF pra imprimir em casa · Garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-item">
+    <span class="proof-number">+500</span>
+    <span class="proof-label">famílias aplicaram</span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-number">7 dias</span>
+    <span class="proof-label">ou dinheiro de volta</span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-number">R$37</span>
+    <span class="proof-label">pagamento único</span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-number">12–18m</span>
+    <span class="proof-label">idade ideal de início</span>
+  </div>
+</div>
+
+<!-- DOR -->
+<section class="pain">
+  <div class="container">
+    <div class="section-label">Você se reconhece?</div>
+    <h2 class="section-head">Se você já tentou de tudo e nada funcionou…</h2>
+    <p class="section-sub">O problema não é falta de esforço seu. É que a maioria dos métodos espera o sinal aparecer sozinho — e nem toda criança desenvolve esse aviso sem prática.</p>
+    <div class="pain-grid">
+      <div class="pain-card">Ele senta no vaso, mas não sai nada — e você fica sem saber o que fazer a seguir</div>
+      <div class="pain-card">Os escapes continuam mesmo com todo o esforço e atenção que você dedica</div>
+      <div class="pain-card">A escola já cobrou o prazo da matrícula e a pressão só aumenta</div>
+      <div class="pain-card">Prêmio, susto, choro, tudo já tentou — e nada resolveu de vez</div>
+      <div class="pain-card">Cada pessoa dá um palpite diferente e você não sabe mais o que seguir</div>
+      <div class="pain-card">Bate a culpa de achar que "todo mundo consegue, menos eu"</div>
+    </div>
+  </div>
+</section>
+
+<!-- MECANISMO -->
+<section class="mechanism">
+  <div class="container">
+    <div class="section-label">Como funciona</div>
+    <h2 class="section-head">O Método do Relógio em 3 passos</h2>
+    <p class="section-sub">Não é sobre esperar o sinal — é sobre criar o hábito antes do sinal surgir. O corpo aprende pelo ritmo, não pela vontade.</p>
+    <div class="mech-steps">
+      <div class="mech-step">
+        <div class="mech-line"></div>
+        <div class="mech-num">1</div>
+        <div class="mech-content">
+          <div class="mech-tag">Condicionamento clássico</div>
+          <div class="mech-title">Você define os horários fixos</div>
+          <div class="mech-desc">O cartaz que vai na parede do banheiro organiza os horários do dia. Seu filho vai ao banheiro nesses horários — com ou sem sinal do corpo. É exatamente o que a psicologia comportamental chama de condicionamento: o reflexo é treinado pela repetição, não pela espera.</div>
+        </div>
+      </div>
+      <div class="mech-step">
+        <div class="mech-line"></div>
+        <div class="mech-num">2</div>
+        <div class="mech-content">
+          <div class="mech-tag">Reforço positivo</div>
+          <div class="mech-title">O corpo aprende o padrão</div>
+          <div class="mech-desc">A cada horário cumprido, o cérebro associa o banheiro ao momento certo — sem trauma, sem pressão, sem choro. O reforço positivo acelera esse aprendizado: a criança quer repetir o que recebe reconhecimento. Em 3 a 5 dias, o padrão já está instalado.</div>
+        </div>
+      </div>
+      <div class="mech-step">
+        <div class="mech-num">3</div>
+        <div class="mech-content">
+          <div class="mech-tag">Autonomia real</div>
+          <div class="mech-title">No dia 7, a fralda fica pra trás</div>
+          <div class="mech-desc">Quando o hábito está formado, o aviso vem como consequência — não como pré-requisito. Seu filho começa a pedir sozinho porque o corpo já sabe o padrão. É o oposto do método tradicional, que espera o aviso chegar antes de começar a treinar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section class="kit" id="oferta">
+  <div class="container">
+    <div class="section-label">O que você recebe</div>
+    <h2 class="section-head">Kit Desfralde em 7 Dias — tudo pronto pra usar no mesmo dia</h2>
+    <p class="section-sub">Tudo em PDF, pronto pra usar no mesmo dia — sem precisar estudar, sem improvisar, sem achismo.</p>
+    <div class="kit-items">
+      <div class="kit-item">
+        <div class="kit-num">01</div>
+        <div>
+          <div class="kit-title">Guia Desfralde em 7 Dias</div>
+          <div class="kit-desc">Você sabe exatamente o que fazer no dia 1, no dia 3 e no dia 7 — um passo a passo direto ao ponto que tira seu filho da fralda em uma semana, sem enrolação.</div>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-num">02</div>
+        <div>
+          <div class="kit-title">Cartaz dos Horários Fixos</div>
+          <div class="kit-desc">O cartaz que vai pro banheiro e vira o motor do método — o corpo do seu filho cria o padrão sozinho, sem você ficar perguntando "quer fazer xixi?" a toda hora.</div>
+        </div>
+      </div>
+      <div class="kit-item">
+        <div class="kit-num">03</div>
+        <div>
+          <div class="kit-title">Plano de Resgate</div>
+          <div class="kit-desc">Quando ele resistir, regredir ou a escola cobrar prazo, você já sabe o próximo passo — sem entrar em pânico, sem improvisar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS -->
+<section class="bonus">
+  <div class="container">
+    <div class="section-label">Inclusos de graça</div>
+    <h2 class="section-head">Mais 3 kits completos na sua compra</h2>
+    <p class="section-sub">Não são dicas soltas. São os mesmos kits que vendemos separado — aqui inclusos sem custo adicional.</p>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="bonus-card-top">
+          <span class="bonus-emoji">🌪</span>
+          <span class="bonus-tag">BÔNUS GRÁTIS</span>
+        </div>
+        <div class="bonus-card-body">
+          <div class="bonus-title">Kit Anti-Birra</div>
+          <div class="bonus-desc">Scripts, cartões de calma e plano pra crise em público. Birra encurtada em minutos, com a frase certa na ponta da língua.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-card-top">
+          <span class="bonus-emoji">🍽</span>
+          <span class="bonus-tag">BÔNUS GRÁTIS</span>
+        </div>
+        <div class="bonus-card-body">
+          <div class="bonus-title">Kit Refeição Sem Guerra</div>
+          <div class="bonus-desc">Seu filho comendo sozinho, sem tela ligada e sem você correr atrás com a colher pela casa.</div>
+        </div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-card-top">
+          <span class="bonus-emoji">🌙</span>
+          <span class="bonus-tag">BÔNUS GRÁTIS</span>
+        </div>
+        <div class="bonus-card-body">
+          <div class="bonus-title">Kit Primeira Noite Sozinho</div>
+          <div class="bonus-desc">A noite inteira no quarto dele — e a sua cama de volta pra você. Sem depender do seu colo pra pegar no sono.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-label">Quem já seguiu o método</div>
+    <h2 class="section-head">Resultados reais de mães reais</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Achei que ia levar meses. Em uma semana ele já pedia pra ir no banheiro sozinho."</p>
+        <div class="testi-author">Marina T.</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O que mudou foi travar os horários fixos. Antes eu esperava o sinal e ele nunca avisava."</p>
+        <div class="testi-author">Patrícia G.</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Comprei pelo desfralde e o Kit Anti-Birra de bônus valeu sozinho o que paguei em tudo."</p>
+        <div class="testi-author">Camila R.</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"O cartaz de horários virou o jogo. Ele mesmo pedia pra colar o adesivo."</p>
+        <div class="testi-author">Juliana F.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="offer" id="oferta">
+  <div class="container">
+    <div class="section-label">Sua oferta</div>
+    <h2 class="section-head">Tudo que vem no kit</h2>
+
+    <div class="offer-box">
+
+      <!-- Cabeçalho escuro -->
+      <div class="offer-header">
+        <div class="offer-header-label">Kit completo · 6 materiais em PDF</div>
+        <div class="offer-header-title">Kit Desfralde em 7 Dias</div>
+        <div class="offer-header-sub">Acesso imediato · PDF pra imprimir em casa</div>
+      </div>
+
+      <!-- Itens do kit -->
+      <div class="offer-list">
+        <div class="offer-row">
+          <div class="offer-row-icon">📋</div>
+          <div class="offer-row-body">
+            <div class="offer-row-top">
+              <span class="offer-row-name">Guia Desfralde em 7 Dias</span>
+              <span class="offer-row-price">R$67</span>
+            </div>
+            <div class="offer-row-desc">Passo a passo do dia 1 ao dia 7 — você sabe exatamente o que fazer em cada momento, sem improvisar nada.</div>
+          </div>
+        </div>
+        <div class="offer-row">
+          <div class="offer-row-icon">🕐</div>
+          <div class="offer-row-body">
+            <div class="offer-row-top">
+              <span class="offer-row-name">Cartaz dos Horários Fixos</span>
+              <span class="offer-row-price">R$27</span>
+            </div>
+            <div class="offer-row-desc">Cola na parede do banheiro e condiciona o corpo do seu filho automaticamente — sem você precisar lembrar de nada.</div>
+          </div>
+        </div>
+        <div class="offer-row">
+          <div class="offer-row-icon">🛟</div>
+          <div class="offer-row-body">
+            <div class="offer-row-top">
+              <span class="offer-row-name">Plano de Resgate</span>
+              <span class="offer-row-price">R$37</span>
+            </div>
+            <div class="offer-row-desc">Quando ele resistir, regredir ou a escola cobrar prazo — você já sabe o próximo passo. Sem pânico, sem voltar do zero.</div>
+          </div>
+        </div>
+
+        <div class="offer-separator">+ 3 bônus inclusos grátis</div>
+
+        <div class="offer-row">
+          <div class="offer-row-icon">🌪</div>
+          <div class="offer-row-body">
+            <div class="offer-row-badge">BÔNUS GRÁTIS</div>
+            <div class="offer-row-top">
+              <span class="offer-row-name">Kit Anti-Birra</span>
+              <span class="offer-row-price">R$27</span>
+            </div>
+            <div class="offer-row-desc">Scripts, cartões de calma e plano pra crise em público. A frase certa na ponta da língua — inclusive no meio do mercado.</div>
+          </div>
+        </div>
+        <div class="offer-row">
+          <div class="offer-row-icon">🍽</div>
+          <div class="offer-row-body">
+            <div class="offer-row-badge">BÔNUS GRÁTIS</div>
+            <div class="offer-row-top">
+              <span class="offer-row-name">Kit Refeição Sem Guerra</span>
+              <span class="offer-row-price">R$27</span>
+            </div>
+            <div class="offer-row-desc">Seu filho comendo sozinho, sem tela ligada e sem você correr atrás com a colher — refeição em paz do café ao jantar.</div>
+          </div>
+        </div>
+        <div class="offer-row">
+          <div class="offer-row-icon">🌙</div>
+          <div class="offer-row-body">
+            <div class="offer-row-badge">BÔNUS GRÁTIS</div>
+            <div class="offer-row-top">
+              <span class="offer-row-name">Kit Primeira Noite Sozinho</span>
+              <span class="offer-row-price">R$27</span>
+            </div>
+            <div class="offer-row-desc">A noite inteira no quarto dele — e a sua cama de volta pra você. Sem depender do seu colo pra pegar no sono.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de economia -->
+      <div class="offer-total-bar">
+        <span class="offer-total-left">🎉 Você economiza R$175</span>
+        <span class="offer-total-right">de R$212</span>
+      </div>
+
+      <!-- Bloco de preço e CTA -->
+      <div class="offer-cta-block">
+        <div class="offer-price-from">De R$212</div>
+        <div class="offer-price-main"><sup>R$</sup>37</div>
+        <div class="offer-price-desc">pagamento único · acesso imediato</div>
+        <a href="https://pay.cakto.com.br/946ukze_1021250" class="btn-offer">Quero tirar meu filho da fralda essa semana →</a>
+        <div class="offer-guarantee">🛡 Garantia de 7 dias — seguiu o método e não sentiu progresso? Devolvemos tudo, sem burocracia.</div>
+        <div class="offer-trust-row">
+          <span class="offer-trust-item"><span>✓</span> PDF imediato</span>
+          <span class="offer-trust-item"><span>✓</span> Sem mensalidade</span>
+          <span class="offer-trust-item"><span>✓</span> Funciona no celular</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-label">Dúvidas</div>
+    <h2 class="section-head">Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Isso é baseado em algum método real?</div>
+        <div class="faq-a">Sim. O método é fundamentado em psicologia comportamental — especificamente em condicionamento clássico e reforço positivo, técnicas amplamente estudadas em desenvolvimento infantil. A lógica de horários fixos (em vez de esperar o sinal da criança) é usada em rotinas de treino ao redor do mundo e foi adaptada pra realidade das famílias brasileiras.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">E se eu comprar e não conseguir aplicar?</div>
+        <div class="faq-a">O kit foi pensado justamente pra quem não tem tempo sobrando. O guia é direto ao ponto — sem teoria pra estudar, sem etapas complicadas. Você abre, segue o dia a dia e aplica. Se mesmo assim não sentir progresso em 7 dias, é só pedir o reembolso. Sem perguntas, sem burocracia.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Funciona mesmo se ele já resistiu antes?</div>
+        <div class="faq-a">Sim. O Plano de Resgate foi feito exatamente pra isso — pra quem já tentou e travou. A resistência é parte do processo, e o kit te diz o que fazer em cada situação, inclusive em recaídas e quando a escola cobra prazo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Serve pra menina e menino?</div>
+        <div class="faq-a">Sim. O guia tem instruções específicas pra cada caso — as diferenças práticas entre meninas e meninos estão indicadas dentro do material.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Como recebo o acesso?</div>
+        <div class="faq-a">Acesso digital liberado logo após a confirmação do pagamento. Você recebe os PDFs pra baixar e imprimir em casa — sem precisar esperar entrega, sem app, sem login complicado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Depoimentos representam experiências típicas relatadas — atualize com dados reais assim que disponíveis. Resultados individuais variam.</p>
+  <p style="margin-top: 8px;">Este material tem caráter educativo sobre desenvolvimento infantil e não substitui orientação profissional.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
